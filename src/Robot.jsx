@@ -42,6 +42,7 @@ export function Pip({ on }) {
     return () => { removeEventListener('pointermove', move); removeEventListener('pointerdown', move) }
   }, [])
   const p = poses[id]
+  const atHero = id === 'top'
   const [fact, setFact] = useState(-1), [open, setOpen] = useState(false)
   const tell = () => { setFact(f => (f + 1) % facts.length); setOpen(true) }
   const arm = (side, px, angle) => (
@@ -52,9 +53,9 @@ export function Pip({ on }) {
     </motion.g>
   )
   return (
-    <div ref={box} className="pointer-events-none fixed bottom-2 right-2 z-40 w-24 lg:right-8 lg:w-60">
-      <p aria-live="polite" className={'mb-2 rounded-2xl border-2 border-[#14161f] bg-white p-3 text-center text-sm font-semibold text-[#14161f] ' + (open ? 'w-56 -translate-x-32 lg:w-auto lg:translate-x-0' : 'hidden lg:block')}>{open ? facts[fact] : p.say}</p>
-      <button aria-label="Ask Kai about Rish" className="pointer-events-auto block w-full cursor-pointer" onClick={e => e.detail === 0 || e.nativeEvent.pointerType !== 'mouse' ? tell() : null} onPointerEnter={e => e.pointerType === 'mouse' && tell()} onPointerLeave={e => e.pointerType === 'mouse' && setOpen(false)}>
+    <div ref={box} aria-hidden={atHero} className={'pointer-events-none fixed bottom-2 right-2 z-40 w-20 transition-all duration-300 sm:w-24 lg:right-8 lg:w-60 ' + (atHero ? 'invisible translate-y-4 opacity-0' : 'visible translate-y-0 opacity-100')}>
+      <p aria-live="polite" className={'mb-2 rounded-2xl border-2 border-[#14161f] bg-white p-3 text-center text-sm font-semibold text-[#14161f] ' + (open ? 'absolute bottom-full right-0 w-[min(14rem,calc(100vw-1.5rem))] lg:static lg:w-auto' : 'hidden lg:block')}>{open ? facts[fact] : p.say}</p>
+      <button aria-label="Ask Kai about Rish" tabIndex={atHero ? -1 : undefined} className={(atHero ? 'pointer-events-none' : 'pointer-events-auto') + ' block w-full cursor-pointer'} onClick={e => e.detail === 0 || e.nativeEvent.pointerType !== 'mouse' ? tell() : null} onPointerEnter={e => e.pointerType === 'mouse' && tell()} onPointerLeave={e => e.pointerType === 'mouse' && setOpen(false)}>
       {/* key replays the squash and stretch hop on every section change */}
       <motion.svg key={id} aria-hidden viewBox="0 0 260 300" style={{ rotate: lean }} className="w-full overflow-visible"
         initial={on ? { y: 0, scaleY: 1 } : false} animate={on ? { y: [0, 12, -55, 0, 0], scaleY: [1, .82, 1.1, .9, 1] } : {}} transition={{ duration: .75 }}>
