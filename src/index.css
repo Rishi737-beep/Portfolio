@@ -1,0 +1,28 @@
+@import "tailwindcss";
+:root{--paper:#f7f8f4;--ink:#14161f;--blue:#2337c6;--sun:#ffc629;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#14161f;--ink:#f1f2ec;color-scheme:dark}}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.wrap{max-width:70rem;margin:auto;padding-inline:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem;border:2px solid currentColor;font-weight:600;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 currentColor}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (min-width:64rem){.wrap{padding-right:18rem;max-width:84rem}}
+.rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{transform:translateY(100%)}}
+[data-motion=on] section .wrap,[data-motion=on] section.wrap{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+@keyframes enter{from{opacity:0;transform:translateY(80px)}}
+[data-motion=off] *{animation:none!important}
+.drop,.wavy,.hop{display:inline-block}
+.drop{animation:drop .9s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes drop{0%{opacity:0;transform:scale(0)}65%{opacity:1;transform:scale(1.45)}}
+.wavy{animation:wavy 2.4s ease-in-out infinite}
+@keyframes wavy{15%{transform:translateY(-.32em) rotate(-9deg) scale(1.12)}30%,100%{transform:none}}
+.hop{transition:transform .25s cubic-bezier(.3,2,.5,1),color .2s}
+.hop:hover{transform:translateY(-.15em) scale(1.15) rotate(8deg);color:#7de2d1}
+[data-motion=off] *{animation:none!important}
+.splash{display:grid;place-items:center;width:min(92vw,34rem);aspect-ratio:1;background:var(--sun);color:#14161f;font-weight:800;font-size:clamp(2.5rem,10vw,5rem);line-height:1;clip-path:polygon(50% 0,60% 17%,79% 7%,79% 27%,98% 29%,86% 45%,100% 60%,81% 67%,87% 88%,65% 82%,55% 100%,43% 83%,23% 94%,21% 73%,0 70%,14% 54%,2% 36%,22% 31%,18% 10%,39% 18%);animation:splash .8s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes splash{from{transform:scale(0) rotate(-40deg)}}
+.intro{animation:leave .45s 1.55s cubic-bezier(.6,-.3,.7,1) forwards}
+@keyframes leave{to{opacity:0;transform:scale(1.4)}}
