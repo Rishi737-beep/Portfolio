@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
-// one pose per section: arm angles and what Pip says
+// one pose per section: arm angles and what Pip says (right arm raised up to 75°)
 const poses = {
-  top: { l: 10, r: -140, say: 'Hi! I’m Kai. Touch me for info.', wave: true },
-  projects: { l: 95, r: -10, say: 'Pick a project. LedgerMind is the big one.' },
-  about: { l: -30, r: 30, say: 'This is the person behind the code.' },
+  top: { l: 10, r: -75, say: 'Hi! I’m Kai. Touch me for info.', wave: true },
+  projects: { l: 65, r: -75, say: 'Pick a project. LedgerMind is the big one.' },
+  about: { l: 30, r: -30, say: 'This is the person behind the code.' },
   skills: { l: 60, r: -60, say: 'The toolbox.' },
-  contact: { l: 150, r: -150, say: 'Say hello!' },
+  contact: { l: 75, r: -75, say: 'Say hello!' },
 }
 
 const facts = [
@@ -47,14 +47,14 @@ export function Pip({ on }) {
   const tell = () => { setFact(f => (f + 1) % facts.length); setOpen(true) }
   const arm = (side, px, angle) => (
     <motion.g style={{ originX: `${px}px`, originY: '130px', transformBox: 'view-box' }}
-      animate={{ rotate: on && p.wave && side === 'r' ? [angle, angle + 30, angle] : angle }}
-      transition={on && p.wave && side === 'r' ? { repeat: Infinity, duration: .7 } : { type: 'spring', stiffness: 120, damping: 9 }}>
+      animate={{ rotate: on && p.wave && side === 'r' ? [angle, angle + 22, angle] : angle }}
+      transition={on && p.wave && side === 'r' ? { repeat: Infinity, duration: .75, ease: 'easeInOut' } : { type: 'spring', stiffness: 120, damping: 10 }}>
       <path d={`M${px} 130v70`} stroke="#ff6b57" strokeWidth="22" strokeLinecap="round"/><circle cx={px} cy="205" r="13" fill="#ffd9bd" stroke="#14161f" strokeWidth="5"/>
     </motion.g>
   )
   return (
-    <div ref={box} aria-hidden={atHero} className={'pointer-events-none fixed bottom-2 right-2 z-40 w-20 transition-all duration-300 sm:w-24 lg:right-8 lg:w-60 ' + (atHero ? 'invisible translate-y-4 opacity-0' : 'visible translate-y-0 opacity-100')}>
-      <p aria-live="polite" className={'mb-2 rounded-2xl border-2 border-[#14161f] bg-white p-3 text-center text-sm font-semibold text-[#14161f] ' + (open ? 'absolute bottom-full right-0 w-[min(14rem,calc(100vw-1.5rem))] lg:static lg:w-auto' : 'hidden lg:block')}>{open ? facts[fact] : p.say}</p>
+    <div ref={box} aria-hidden={atHero} className={'pointer-events-none fixed bottom-2 right-2 z-40 w-20 transition-all duration-300 sm:w-24 lg:right-4 lg:w-32 xl:right-5 xl:w-44 ' + (atHero ? 'invisible translate-y-4 opacity-0' : 'visible translate-y-0 opacity-100')}>
+      <p aria-live="polite" className={'mb-2 rounded-2xl border-2 border-[#14161f] bg-white p-2.5 text-center text-xs font-semibold leading-snug text-[#14161f] shadow-[0_6px_16px_rgba(20,22,31,0.18)] xl:p-3 xl:text-sm ' + (open ? 'absolute bottom-full right-0 w-[min(14rem,calc(100vw-1.5rem))] lg:static lg:w-auto' : 'hidden lg:block')}>{open ? facts[fact] : p.say}</p>
       <button aria-label="Ask Kai about Rish" tabIndex={atHero ? -1 : undefined} className={(atHero ? 'pointer-events-none' : 'pointer-events-auto') + ' block w-full cursor-pointer'} onClick={e => e.detail === 0 || e.nativeEvent.pointerType !== 'mouse' ? tell() : null} onPointerEnter={e => e.pointerType === 'mouse' && tell()} onPointerLeave={e => e.pointerType === 'mouse' && setOpen(false)}>
       {/* key replays the squash and stretch hop on every section change */}
       <motion.svg key={id} aria-hidden viewBox="0 0 260 300" style={{ rotate: lean }} className="w-full overflow-visible"

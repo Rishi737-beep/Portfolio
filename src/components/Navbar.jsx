@@ -24,17 +24,17 @@ export function Navbar() {
 
   return (
     <nav aria-label="Primary" className="relative z-30 border-b-2 border-white/20">
-      <div className="mx-auto flex w-full max-w-[96rem] items-center justify-between gap-4 px-4 py-4 sm:px-6 md:px-10 md:py-5 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[82rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 md:px-10 md:py-4 lg:px-12">
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="text-[clamp(1.35rem,2.4vw,1.875rem)] font-extrabold leading-none tracking-tight text-white transition-opacity hover:opacity-90"
+          className="text-[clamp(1.2rem,1.8vw,1.55rem)] font-extrabold leading-none tracking-tight text-white transition-opacity hover:opacity-90"
         >
           Rishi Solanki<span className="text-[var(--sun)]">.</span>
         </a>
 
         {/* Desktop horizontal navigation */}
-        <div className="hidden items-center gap-6 text-[clamp(0.95rem,1.2vw,1.125rem)] font-semibold md:flex lg:gap-8">
+        <div className="hidden items-center gap-6 text-[clamp(0.9rem,1vw,1rem)] font-semibold md:flex lg:gap-7">
           {NAV_ITEMS.map(item => (
             <a
               key={item}
@@ -65,7 +65,7 @@ export function Navbar() {
         hidden={!open}
         className="border-t-2 border-white/20 bg-[var(--blue)] md:hidden"
       >
-        <div className="mx-auto flex w-full max-w-[96rem] flex-col px-4 py-2 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[82rem] flex-col px-4 py-2 sm:px-6">
           {NAV_ITEMS.map(item => (
             <a
               key={item}
